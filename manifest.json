@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Page Customizer",
+  "version": "1.0",
+  "description": "Customize your browsing experience with custom fonts, colors, and image toggles.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

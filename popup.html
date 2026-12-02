@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: Arial, sans-serif; width: 320px; padding: 15px; color: #333; }
+    h2 { margin-top: 0; font-size: 18px; border-bottom: 1px solid #ccc; padding-bottom: 8px; }
+    .row { margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    label { font-size: 14px; font-weight: bold; }
+    select, input[type="number"] { width: 140px; padding: 4px; border-radius: 4px; border: 1px solid #ccc; }
+    .toggle-group { display: flex; gap: 15px; margin-bottom: 20px; background: #f4f4f4; padding: 10px; border-radius: 5px; }
+    .toggle-group label { font-weight: normal; cursor: pointer; }
+    button { width: 100%; padding: 10px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: bold; margin-top: 10px; }
+    button:hover { background-color: #0056b3; }
+    hr { border: 0; border-top: 1px solid #eee; margin: 15px 0; }
+    
+    /* Simple Toggle Switch for Images */
+    .switch { position: relative; display: inline-block; width: 40px; height: 20px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 20px; }
+    .slider:before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+    input:checked + .slider { background-color: #007bff; }
+    input:checked + .slider:before { transform: translateX(20px); }
+  </style>
+</head>
+<body>
+  <h2>Page Customizer</h2>
+  
+  <!-- View Mode Toggle -->
+  <div class="toggle-group">
+    <label><input type="radio" name="viewMode" value="normal" checked> Normal View</label>
+    <label><input type="radio" name="viewMode" value="custom"> Customized View</label>
+  </div>
+
+  <div id="customOptions">
+    <div class="row">
+      <label for="fontFamily">Font:</label>
+      <select id="fontFamily">
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="'Comic Sans MS', 'Comic Sans', cursive, sans-serif">Comic Sans</option>
+        <option value="'Courier New', monospace">Courier New</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="Helvetica, sans-serif">Helvetica</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+      </select>
+    </div>
+    
+    <div class="row">
+      <label for="fontSize">Font Size (px):</label>
+      <input type="number" id="fontSize" value="16" min="8" max="72">
+    </div>
+
+    <div class="row">
+      <label for="fontColor">Font Color:</label>
+      <select id="fontColor">
+        <option value="black">Black</option>
+        <option value="white">White</option>
+        <option value="pink">Pink</option>
+        <option value="red">Red</option>
+        <option value="orange">Orange</option>
+        <option value="yellow">Yellow</option>
+        <option value="green">Green</option>
+        <option value="blue">Blue</option>
+        <option value="violet">Violet</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label for="bgColor">Background Color:</label>
+      <select id="bgColor">
+        <option value="white">White</option>
+        <option value="black">Black</option>
+        <option value="pink">Pink</option>
+        <option value="red">Red</option>
+        <option value="orange">Orange</option>
+        <option value="yellow">Yellow</option>
+        <option value="green">Green</option>
+        <option value="blue">Blue</option>
+        <option value="violet">Violet</option>
+      </select>
+    </div>
+
+    <hr>
+
+    <div class="row">
+      <label for="hideImages">Hide Images:</label>
+      <label class="switch">
+        <input type="checkbox" id="hideImages">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <button id="applyBtn">Apply Changes</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>
